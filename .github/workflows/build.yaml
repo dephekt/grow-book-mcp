@@ -1,0 +1,22 @@
+name: Build and Publish Image
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      packages: write
+    uses: dephekt/ci-templates/.github/workflows/docker-build.yml@1e17680ae621a70c3457b197344e506154a86320
+    with:
+      image_name: ghcr.io/dephekt/grow-book-mcp
+      upstream_image_search: docker.io/python
+      upstream_name_short: python
