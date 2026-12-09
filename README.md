@@ -37,8 +37,8 @@ space is unavailable.
 ## Quickstart
 
 ```bash
-git clone https://github.com/dephekt/cci-blackbook-mcp
-cd cci-blackbook-mcp
+git clone https://github.com/dephekt/grow-book-mcp
+cd grow-book-mcp
 
 # 1. Secrets: a bearer token clients present, plus your Voyage key.
 cp secrets/cci.env.example secrets/cci.env

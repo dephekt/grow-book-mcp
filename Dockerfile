@@ -2,27 +2,21 @@ FROM ghcr.io/astral-sh/uv:0.9.21 AS uv
 
 # The dual-index backend embeds via Voyage's HTTP API (api.voyageai.com); the
 # container needs outbound HTTPS at ingest and query time. PyMuPDF/Pillow ship
-# self-contained manylinux wheels, so no poppler/system PDF or GPU deps are needed.
-FROM ubuntu:24.04
+# self-contained musllinux wheels, so no poppler/system PDF or GPU deps are needed.
+FROM docker.io/python:3.12-alpine
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    DEBIAN_FRONTEND=noninteractive \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
+    UV_NO_CACHE=1 \
+    UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
     PATH="/opt/venv/bin:${PATH}"
 
 COPY --from=uv /uv /uvx /usr/local/bin/
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        ca-certificates \
-        curl \
-        python3.12 \
-        python3.12-venv \
-        libgomp1 \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates curl libgomp libstdc++
 
 WORKDIR /app
 
